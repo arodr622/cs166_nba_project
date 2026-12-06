@@ -1,0 +1,12 @@
+TEAM_ID,SEASON,COACH_ID,FIRST_NAME,LAST_NAME,COACH_NAME,IS_ASSISTANT,COACH_TYPE,SORT_SEQUENCE,SUB_SORT_SEQUENCE
+1610612742,2026,1643751,Dusty,May,Dusty May,1,Head Coach,,1
+1610612742,2026,1628228,Willie,Green,Willie Green,2,Assistant Coach,1.0,5
+1610612742,2026,202066,Garrett,Temple,Garrett Temple,2,Assistant Coach,2.0,5
+1610612742,2026,203781,Joe,Boylan,Joe Boylan,2,Assistant Coach,3.0,5
+1610612742,2026,1643814,Drew,Williamson,Drew Williamson,2,Assistant Coach,4.0,5
+1610612742,2026,1643815,Mody,Maor,Mody Maor,2,Assistant Coach,5.0,5
+1610612742,2026,1643861,Rob,Fodor,Rob Fodor,2,Assistant Coach,6.0,5
+1610612742,2026,1643862,Sam,Hershberger,Sam Hershberger,2,Assistant Coach,7.0,5
+1610612742,2026,2199,Tyson,Chandler,Tyson Chandler,12,Assistant Coach for Player Development,8.0,6
+1610612742,2026,203112,Quincy,Acy,Quincy Acy,12,Assistant Coach for Player Development,9.0,6
+1610612742,2026,1630033,Jana,Austin,Jana Austin,3,Trainer,,7

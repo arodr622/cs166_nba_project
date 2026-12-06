@@ -1,0 +1,10 @@
+TEAM_ID,SEASON,COACH_ID,FIRST_NAME,LAST_NAME,COACH_NAME,IS_ASSISTANT,COACH_TYPE,SORT_SEQUENCE,SUB_SORT_SEQUENCE
+1610612748,2026,1787,Erik,Spoelstra,Erik Spoelstra,1,Head Coach,,1
+1610612748,2026,2406,Caron,Butler,Caron Butler,2,Assistant Coach,,5
+1610612748,2026,452,Vin,Baker,Vin Baker,2,Assistant Coach,,5
+1610612748,2026,201961,Wayne,Ellington,Wayne Ellington,2,Assistant Coach,,5
+1610612748,2026,204226,Chris,Quinn,Chris Quinn,2,Assistant Coach,,5
+1610612748,2026,204229,Malik,Allen,Malik Allen,2,Assistant Coach,,5
+1610612748,2026,1629855,Eric,Glass,Eric Glass,2,Assistant Coach,,5
+1610612748,2026,201682,Octavio,De La Grana,Octavio De La Grana,12,Assistant Coach for Player Development,,6
+1610612748,2026,1641507,Wes,Brown,Wes Brown,3,Trainer,,7

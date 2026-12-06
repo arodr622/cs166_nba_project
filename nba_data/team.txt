@@ -1,0 +1,30 @@
+1610612737|Atlanta Hawks|Atlanta|Eastern
+1610612738|Boston Celtics|Boston|Eastern
+1610612739|Cleveland Cavaliers|Cleveland|Eastern
+1610612740|New Orleans Pelicans|New Orleans|Western
+1610612741|Chicago Bulls|Chicago|Eastern
+1610612742|Dallas Mavericks|Dallas|Western
+1610612743|Denver Nuggets|Denver|Western
+1610612744|Golden State Warriors|San Francisco|Western
+1610612745|Houston Rockets|Houston|Western
+1610612746|Los Angeles Clippers|Los Angeles|Western
+1610612747|Los Angeles Lakers|Los Angeles|Western
+1610612748|Miami Heat|Miami|Eastern
+1610612749|Milwaukee Bucks|Milwaukee|Eastern
+1610612750|Minnesota Timberwolves|Minnesota|Western
+1610612751|Brooklyn Nets|Brooklyn|Eastern
+1610612752|New York Knicks|New York|Eastern
+1610612753|Orlando Magic|Orlando|Eastern
+1610612754|Indiana Pacers|Indiana|Eastern
+1610612755|Philadelphia 76ers|Philadelphia|Eastern
+1610612756|Phoenix Suns|Phoenix|Western
+1610612757|Portland Trail Blazers|Portland|Western
+1610612758|Sacramento Kings|Sacramento|Western
+1610612759|San Antonio Spurs|San Antonio|Western
+1610612760|Oklahoma City Thunder|Oklahoma City|Western
+1610612761|Toronto Raptors|Toronto|Eastern
+1610612762|Utah Jazz|Utah|Western
+1610612763|Memphis Grizzlies|Memphis|Western
+1610612764|Washington Wizards|Washington|Eastern
+1610612765|Detroit Pistons|Detroit|Eastern
+1610612766|Charlotte Hornets|Charlotte|Eastern

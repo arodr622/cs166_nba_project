@@ -1,0 +1,8 @@
+TEAM_ID,SEASON,COACH_ID,FIRST_NAME,LAST_NAME,COACH_NAME,IS_ASSISTANT,COACH_TYPE,SORT_SEQUENCE,SUB_SORT_SEQUENCE
+1610612743,2026,203600,David,Adelman,David Adelman,1,Head Coach,,1
+1610612743,2026,201162,Jared,Dudley,Jared Dudley,2,Assistant Coach,,5
+1610612743,2026,1628791,Chase,Buford,Chase Buford,2,Assistant Coach,,5
+1610612743,2026,1630491,John,Beckett,John Beckett,2,Assistant Coach,,5
+1610612743,2026,1630932,Ognjen,Stojakovic,Ognjen Stojakovic,2,Assistant Coach,,5
+1610612743,2026,1641545,Elvis,Valcarcel,Elvis Valcarcel,2,Assistant Coach,,5
+1610612743,2026,1627167,Dan,Shimensky,Dan Shimensky,3,Trainer,,7

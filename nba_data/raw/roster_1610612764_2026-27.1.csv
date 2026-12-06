@@ -1,0 +1,9 @@
+TEAM_ID,SEASON,COACH_ID,FIRST_NAME,LAST_NAME,COACH_NAME,IS_ASSISTANT,COACH_TYPE,SORT_SEQUENCE,SUB_SORT_SEQUENCE
+1610612764,2026,1630867,Adam,Caporn,Adam Caporn,15,Interim Head Coach,,1
+1610612764,2026,1631364,James,Fraschilla,James Fraschilla,2,Assistant Coach,,5
+1610612764,2026,1642662,TJ,Sorrentine,TJ Sorrentine,2,Assistant Coach,,5
+1610612764,2026,1629160,J.J.,Outlaw,J.J. Outlaw,2,Assistant Coach,,5
+1610612764,2026,121,Patrick,Ewing,Patrick Ewing,2,Assistant Coach,,5
+1610612764,2026,200558,Cody,Toppert,Cody Toppert,2,Assistant Coach,,5
+1610612764,2026,201582,Alexis,Ajinca,Alexis Ajinca,2,Assistant Coach,,5
+1610612764,2026,1628818,Michael,Ashton,Michael Ashton,3,Trainer,,7

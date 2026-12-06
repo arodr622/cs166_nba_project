@@ -1,0 +1,12 @@
+TEAM_ID,SEASON,COACH_ID,FIRST_NAME,LAST_NAME,COACH_NAME,IS_ASSISTANT,COACH_TYPE,SORT_SEQUENCE,SUB_SORT_SEQUENCE
+1610612760,2026,1627327,Mark,Daigneault,Mark Daigneault,1,Head Coach,,1
+1610612760,2026,1629758,Dave,Bliss,Dave Bliss,2,Assistant Coach,1.0,5
+1610612760,2026,2366,Mike,Wilks,Mike Wilks,2,Assistant Coach,2.0,5
+1610612760,2026,202859,David,Akinyooye,David Akinyooye,2,Assistant Coach,3.0,5
+1610612760,2026,1628817,Grant,Gibbs,Grant Gibbs,2,Assistant Coach,4.0,5
+1610612760,2026,1627380,Kameron,Woods,Kameron Woods,2,Assistant Coach,5.0,5
+1610612760,2026,201953,Eric,Maynor,Eric Maynor,2,Assistant Coach,6.0,5
+1610612760,2026,1643347,Zoe,Vernon,Zoe Vernon,2,Assistant Coach,8.0,5
+1610612760,2026,1628576,Bryce,Alford,Bryce Alford,2,Assistant Coach,9.0,5
+1610612760,2026,1629170,Connor,Johnson,Connor Johnson,12,Assistant Coach for Player Development,7.0,6
+1610612760,2026,1629423,Donnie,Strack,Donnie Strack,3,Trainer,,7

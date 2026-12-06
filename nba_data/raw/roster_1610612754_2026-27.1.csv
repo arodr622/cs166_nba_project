@@ -1,0 +1,10 @@
+TEAM_ID,SEASON,COACH_ID,FIRST_NAME,LAST_NAME,COACH_NAME,IS_ASSISTANT,COACH_TYPE,SORT_SEQUENCE,SUB_SORT_SEQUENCE
+1610612754,2026,1320,Rick,Carlisle,Rick Carlisle,1,Head Coach,,1
+1610612754,2026,202603,Lloyd,Pierce,Lloyd Pierce,13,Lead Assistant Coach,,4
+1610612754,2026,1256,Jim,Boylen,Jim Boylen,2,Assistant Coach,,5
+1610612754,2026,100616,Jenny,Boucek,Jenny Boucek,2,Assistant Coach,,5
+1610612754,2026,2457,Jannero,Pargo,Jannero Pargo,12,Assistant Coach for Player Development,,6
+1610612754,2026,2486,Maurice,Baker,Maurice Baker,12,Assistant Coach for Player Development,,6
+1610612754,2026,1641950,Isaac,Yacob,Isaac Yacob,12,Assistant Coach for Player Development,,6
+1610612754,2026,101200,Josh,Corbeil,Josh Corbeil,3,Trainer,,7
+1610612754,2026,201675,Carl,Eaton,Carl Eaton,4,Assistant Trainer,,8

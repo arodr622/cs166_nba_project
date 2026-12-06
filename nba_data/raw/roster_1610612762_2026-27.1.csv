@@ -1,0 +1,10 @@
+TEAM_ID,SEASON,COACH_ID,FIRST_NAME,LAST_NAME,COACH_NAME,IS_ASSISTANT,COACH_TYPE,SORT_SEQUENCE,SUB_SORT_SEQUENCE
+1610612762,2026,1628181,Will,Hardy,Will Hardy,1,Head Coach,,1
+1610612762,2026,1631327,Sean,Sheldon,Sean Sheldon,2,Assistant Coach,,5
+1610612762,2026,1891,Jason,Terry,Jason Terry,2,Assistant Coach,,5
+1610612762,2026,2649,Chad,Forcier,Chad Forcier,2,Assistant Coach,,5
+1610612762,2026,1627329,Scott,Morrison,Scott Morrison,2,Assistant Coach,,5
+1610612762,2026,1642136,Chris,Jones,Chris Jones,2,Assistant Coach,,5
+1610612762,2026,1642157,Steve,Wojciechowski,Steve Wojciechowski,2,Assistant Coach,,5
+1610612762,2026,1642719,Andrew,Warren,Andrew Warren,2,Assistant Coach,,5
+1610612762,2026,1641644,Jamal,Cort,Jamal Cort,3,Trainer,,7

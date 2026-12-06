@@ -1,0 +1,8 @@
+TEAM_ID,SEASON,COACH_ID,FIRST_NAME,LAST_NAME,COACH_NAME,IS_ASSISTANT,COACH_TYPE,SORT_SEQUENCE,SUB_SORT_SEQUENCE
+1610612759,2026,1628188,Mitch,Johnson,Mitch Johnson,1,Head Coach,,1
+1610612759,2026,1627310,Billy,Donovan,Billy Donovan,13,Lead Assistant Coach,,4
+1610612759,2026,722,Corliss,Williamson,Corliss Williamson,2,Assistant Coach,,5
+1610612759,2026,1629773,Matt,Nielsen,Matt Nielsen,2,Assistant Coach,,5
+1610612759,2026,1642720,Scott,King,Scott King,2,Assistant Coach,,5
+1610612759,2026,1643166,Mike,Noyes,Mike Noyes,2,Assistant Coach,,5
+1610612759,2026,1264,Will,Sevening,Will Sevening,3,Trainer,,7
