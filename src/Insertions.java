@@ -18,18 +18,14 @@ public class Insertions{
         return;
       }
 
-      name = name.replace("'", "''");
-      city = city.replace("'", "''");
-
       String query =
         "INSERT INTO Team (team_ID, team_name, city, conference) " +
-        "SELECT COALESCE(MAX(team_ID::bigint), 0) + 1, " +
-        "'" + name + "', '" + city + "', '" + conference + "' " +
+        "SELECT COALESCE(MAX(team_ID::bigint), 0) + 1, ?, ?, ? " +
         "FROM Team";
-      esql.executeUpdate(query);
+      esql.executeUpdate(query, name, city, conference);
 
       System.out.println("Team added:");
-      esql.executeQuery("SELECT * FROM Team WHERE team_name = '" + name + "'");
+      esql.executeQuery("SELECT * FROM Team WHERE team_name = ?", name);
       System.out.println();
     }catch(Exception e){
       System.err.println ("Insert failed: " + e.getMessage() + "\n");
@@ -69,20 +65,21 @@ public class Insertions{
         return;
       }
 
-      if(Integer.parseInt(height) <= 0 || Integer.parseInt(weight) <= 0){
+      int heightVal = Integer.parseInt(height);
+      int weightVal = Integer.parseInt(weight);
+
+      if(heightVal <= 0 || weightVal <= 0){
         System.out.println("Height and weight must be greater than 0.\n");
         return;
       }
 
-      String teamSql = teamId.isEmpty() ? "NULL" : "'" + teamId.replace("'", "''") + "'";
-      name = name.replace("'", "''");
+      String teamVal = teamId.isEmpty() ? null : teamId;
 
       String query =
         "INSERT INTO Player (player_ID, name, position, height_cm, weight_lbs, team_ID) " +
-        "SELECT COALESCE(MAX(player_ID::bigint), 0) + 1, " +
-        "'" + name + "', '" + position + "', " + height + ", " + weight + ", " + teamSql + " " +
+        "SELECT COALESCE(MAX(player_ID::bigint), 0) + 1, ?, ?, ?, ?, ? " +
         "FROM Player";
-      esql.executeUpdate(query);
+      esql.executeUpdate(query, name, position, heightVal, weightVal, teamVal);
 
       System.out.println("Player added:");
       esql.executeQuery("SELECT * FROM Player WHERE player_ID = " +
@@ -111,28 +108,22 @@ public class Insertions{
         return;
       }
 
-      String winsSql = wins.isEmpty() ? "NULL" : String.valueOf(Integer.parseInt(wins));
-      String lossesSql = losses.isEmpty() ? "NULL" : String.valueOf(Integer.parseInt(losses));
+      Integer winsVal = wins.isEmpty() ? null : Integer.valueOf(wins);
+      Integer lossesVal = losses.isEmpty() ? null : Integer.valueOf(losses);
       
-      if(!wins.isEmpty() && Integer.parseInt(wins) < 0 ||
-          !losses.isEmpty() && Integer.parseInt(losses) < 0){
+      if((winsVal != null && winsVal < 0) || (lossesVal != null && lossesVal < 0)){
         System.out.println("Wins and losses can't be negative.\n");
         return;
       }
 
-      name = name.replace("'", "''");
-      teamId = teamId.replace("'", "''");
-
-      // a team that already has a head coach is rejected by UNIQUE(team_ID)
       String query =
         "INSERT INTO HeadCoach (coach_ID, name, wins, losses, team_ID) " +
-        "SELECT COALESCE(MAX(coach_ID::bigint), 0) + 1, " +
-        "'" + name + "', " + winsSql + ", " + lossesSql + ", '" + teamId + "' " +
+        "SELECT COALESCE(MAX(coach_ID::bigint), 0) + 1, ?, ?, ?, ? " +
         "FROM HeadCoach";
-      esql.executeUpdate(query);
+      esql.executeUpdate(query, name, winsVal, lossesVal, teamId);
 
       System.out.println("Head coach added:");
-      esql.executeQuery("SELECT * FROM HeadCoach WHERE team_ID = '" + teamId + "'");
+      esql.executeQuery("SELECT * FROM HeadCoach WHERE team_ID = ?", teamId);
       System.out.println();
     }catch(NumberFormatException e){
       System.out.println("Wins and losses must be whole numbers.\n");
@@ -174,18 +165,15 @@ public class Insertions{
         return;
       }
 
-      home = home.replace("'", "''");
-      away = away.replace("'", "''");
-
-      String winnerSql;
+      String winnersVal;
       if(winner.equals("H")){
-        winnerSql = "'" + home + "'";
+        winnersVal = home;
       }
       else if(winner.equals("A")){
-        winnerSql = "'" + away + "'";
+        winnersVal = away;
       }
       else if(winner.equals("N")){ 
-        winnerSql = "NULL";
+        winnersVal = null;
       }
       else{
         System.out.println("Winner must be H, A or N.\n");
@@ -194,10 +182,9 @@ public class Insertions{
 
       String query =
         "INSERT INTO Game (game_ID, game_date, season_ID, home_team_ID, away_team_ID, winner_team_ID) " +
-        "SELECT LPAD((COALESCE(MAX(game_ID::bigint), 0) + 1)::text, 10, '0'), " +
-        "'" + date + "', '" + season + "', '" + home + "', '" + away + "', " + winnerSql + " " +
+        "SELECT LPAD((COALESCE(MAX(game_ID::bigint), 0) + 1)::text, 10, '0'), ?::date, ?, ?, ?, ? " +
         "FROM Game";
-      esql.executeUpdate(query);
+      esql.executeUpdate(query, date, season, home, away, winnersVal);
 
       System.out.println("Game added:");
       esql.executeQuery("SELECT * FROM Game WHERE game_ID = (SELECT MAX(game_ID) FROM Game)");

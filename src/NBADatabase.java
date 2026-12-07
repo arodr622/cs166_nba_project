@@ -8,6 +8,7 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
+import java.sql.PreparedStatement;
 
 public class NBADatabase{
   private Connection _connection = null;
@@ -52,6 +53,17 @@ public class NBADatabase{
     stmt.close ();
   }
 
+  public void executeUpdate(String sql, Object... params) throws SQLException{
+    PreparedStatement ps = this._connection.prepareStatement(sql);
+
+    for(int i = 0; i < params.length; i++){
+      ps.setObject(i+1, params[i]);
+    }
+
+    ps.executeUpdate();
+    ps.close();
+  }
+
   /**
   * Method to execute an input query SQL instruction (i.e. SELECT).  This
   * method issues the query to the DBMS and outputs the results to
@@ -68,6 +80,26 @@ public class NBADatabase{
     // issues the query instruction
     ResultSet rs = stmt.executeQuery (query);
 
+    int rowCount = printResult(rs);
+    stmt.close ();
+    return rowCount;
+  }
+
+  public int executeQuery(String query, Object... params) throws SQLException{
+    PreparedStatement ps = this._connection.prepareStatement(query);
+
+    for(int i = 0; i < params.length; i++){
+      ps.setObject(i+1, params[i]);
+    }
+
+    ResultSet rs = ps.executeQuery();
+    int rowCount = printResult(rs);
+    ps.close();
+    return rowCount;
+  }
+
+  //moved from executeQuery(string query) from lab6 to its own function
+  private int printResult (ResultSet rs) throws SQLException {
     // obtains the metadata object for the returned result set.
     ResultSetMetaData rsmd = rs.getMetaData ();
     int numCol = rsmd.getColumnCount ();
@@ -88,7 +120,6 @@ public class NBADatabase{
       System.out.println ();
       ++rowCount;
     }
-    stmt.close ();
     return rowCount;
   }
 
