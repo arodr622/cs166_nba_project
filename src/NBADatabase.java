@@ -247,7 +247,7 @@ public class NBADatabase{
 
         switch (readChoice()){
           case 0: InsertMenu(esql); break;
-          case 1: System.out.println("Coming soon\n"); break;   // later: SearchMenu(esql);
+          case 1: SearchMenu(esql); break;
           case 2: System.out.println("Coming soon\n"); break;   // later: UpdateMenu(esql);
           case 3: System.out.println("Coming soon\n"); break;   // later: DeleteMenu(esql);
           case 4: QueryMenu(esql); break;                       // later: QueryMenu(esql);
@@ -315,6 +315,48 @@ public class NBADatabase{
         case 3: Insertions.InsertGame(esql); break;
         case 4: Insertions.ListTeams(esql); break;
         case 5: keepon = false; break;
+        default : System.out.println("Unrecognized choice!"); break;
+      }
+    }
+    System.out.println();
+  }
+
+  public static void SearchRetrieveMenu(NBADatabase esqk){
+    boolean keepon = true;
+    while(keepon){
+      System.out.println("\nSEARCH AND RETRIEVE MENU");
+      System.out.println("--------------");
+      System.out.println("0. Find a team");
+      System.out.println("1. Find a team's roster");
+      System.out.println("2. Find a player by name");
+      System.out.println("3. Find games by team and/or date");
+      System.out.println("4. Search head coaches ");
+      System.out.println("5. Search head coaches ");
+      System.out.println("6. Return to main menu");
+    }
+  }
+
+  public static void SearchMenu(NBADatabase esql){
+    boolean keepon = true;
+    while(keepon) {
+      System.out.println("\nSEARCH MENU");
+      System.out.println("-----------");
+      System.out.println("1. Search players by name");
+      System.out.println("2. Search teams by name or city");
+      System.out.println("3. View team roster");
+      System.out.println("4. Search games by team and/or date range");
+      System.out.println("5. Search head coaches");
+      System.out.println("6. Filter players by position, height and weight");
+      System.out.println("7. Return to main menu");
+
+      switch (readChoice()){
+        case 1: Search.SearchPlayer(esql); break;
+        case 2: Search.SearchTeam(esql); break;
+        case 3: Search.TeamRoster(esql); break;
+        case 4: Search.SearchGames(esql); break;
+        case 5: Search.SearchHeadCoach(esql); break;
+        case 6: Search.FilterPlayers(esql); break;
+        case 7: keepon = false; break;
         default : System.out.println("Unrecognized choice!"); break;
       }
     }
