@@ -9,6 +9,8 @@ import java.io.FileReader;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.sql.PreparedStatement;
+import java.util.ArrayList;
+import java.util.List;
 
 public class NBADatabase{
   private Connection _connection = null;
@@ -26,7 +28,7 @@ public class NBADatabase{
 
   public NBADatabase(String dbname, String dbport, String user, String passwd) throws SQLException {
     System.out.print("Connecting to database...");
-      
+
     try{
         String url = "jdbc:postgresql://localhost:" + dbport + "/" + dbname;
         System.out.println ("Connection URL: " + url + "\n");
@@ -123,6 +125,77 @@ public class NBADatabase{
     return rowCount;
   }
 
+  public int executeQuery(String query, String... params) throws SQLException {
+      PreparedStatement stmt = this._connection.prepareStatement(query);
+            for (int i=0; i<params.length; ++i)
+                stmt.setString(i + 1, params[i]);
+      ResultSet rs = stmt.executeQuery();
+
+    // obtains the metadata object for the returned result set.
+    ResultSetMetaData rsmd = rs.getMetaData ();
+    int numCol = rsmd.getColumnCount ();
+    int rowCount = 0;
+
+    int[] columnWidths = new int[numCol];
+    List<String[]> rows = new ArrayList<>();
+
+    // initializes each column's minimum width to the length of its header
+    for (int i = 1; i <= numCol; ++i) {
+    columnWidths[i - 1] = rsmd.getColumnLabel(i).length();
+    }
+
+    // Stores result rows and calculates the maximum width of each column
+    while (rs.next()) {
+        String[] row = new String[numCol];
+
+        for (int i = 1; i <= numCol; ++i) {
+            String value = rs.getString(i);
+
+            if (value == null) {
+                value = "NULL";
+            }
+
+            row[i - 1] = value;
+
+            columnWidths[i - 1] = Math.max(
+                columnWidths[i - 1], value.length()
+            );
+        }
+
+    rows.add(row);
+    ++rowCount;
+}
+
+    if (rowCount > 0) {
+        for (int i = 1; i <= numCol; ++i) {
+            System.out.printf(
+                "%-" + (columnWidths[i - 1] + 3) + "s",
+                rsmd.getColumnLabel(i)
+            );
+        }
+        System.out.println();
+
+        for (int i = 0; i < numCol; ++i) {
+          for (int j = 0; j < columnWidths[i] + 3; ++j) {
+              System.out.print("-");
+              }
+        }
+      System.out.println();
+
+      for (String[] row : rows) {
+        for (int i = 0; i < numCol; ++i) {
+          System.out.printf(
+             "%-" + (columnWidths[i] + 3) + "s",
+             row[i]
+         );
+      }
+      System.out.println();
+}
+    }
+    stmt.close ();
+    return rowCount;
+  }
+
    /**
   * Method to close the physical connection if it is open.
   */
@@ -132,7 +205,7 @@ public class NBADatabase{
         this._connection.close ();
       }
     }catch (SQLException e){
-      
+
     }
   }
 
@@ -155,7 +228,7 @@ public class NBADatabase{
     NBADatabase esql = null;
     try{
       Class.forName ("org.postgresql.Driver").newInstance ();
-      
+
       String dbname = args[0];
       String dbport = args[1];
       String user = args[2];
@@ -177,7 +250,7 @@ public class NBADatabase{
           case 1: System.out.println("Coming soon\n"); break;   // later: SearchMenu(esql);
           case 2: System.out.println("Coming soon\n"); break;   // later: UpdateMenu(esql);
           case 3: System.out.println("Coming soon\n"); break;   // later: DeleteMenu(esql);
-          case 4: System.out.println("Coming soon\n"); break;   // later: QueryMenu(esql);
+          case 4: QueryMenu(esql); break;                       // later: QueryMenu(esql);
           case 9: keepon = false; break;
           default : System.out.println("Unrecognized choice!"); break;
         }
@@ -246,5 +319,32 @@ public class NBADatabase{
       }
     }
     System.out.println();
+  }
+
+  public static void QueryMenu(NBADatabase esql){
+    boolean keepon = true;
+  while(keepon){
+      System.out.println("\nQUERY MENU");
+      System.out.println("--------------");
+      System.out.println("1. Individual player game statistics");
+      System.out.println("2. Top 10 players by scoring average");
+      System.out.println("3. Players exceeding overall scoring average");
+      System.out.println("4. Undefeated home teams by month");
+      System.out.println("5. Team rankings by win percentage");
+      System.out.println("6. Historical player shooting percentages");
+      System.out.println("7. Return to main menu");
+
+      switch (readChoice()){
+        case 1: Queries.PlayerGameStatistics(esql); break;
+        case 2: Queries.TopScoringPlayers(esql); break;
+        case 3: Queries.AboveAverageScorers(esql); break;
+        case 4: Queries.UndefeatedHomeTeams(esql); break;
+        case 5: Queries.TeamWinRankings(esql); break;
+        case 6: Queries.HistoricalShootingPercentages(esql); break;
+        case 7: keepon = false;
+        break;
+        default: System.out.println("Unrecognized choice!"); break;
+      }
+    }
   }
 }
