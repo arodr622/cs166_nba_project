@@ -24,7 +24,7 @@ public class Queries {
                 "AND pgs.player_id = p.player_id AND LOWER(p.name) = LOWER(?) " +
                 "ORDER BY g.game_date DESC";
 
-        int rowCount = esql.executeQuery(query, season, name);
+        int rowCount = esql.executeQueryString(query, season, name);
         System.out.println("Total row(s): " + rowCount + "\n");
 
         } catch(Exception e) {
@@ -50,7 +50,7 @@ public class Queries {
                         "GROUP BY p.name, p.player_id " +
                         "ORDER BY avg_points DESC NULLS LAST LIMIT 10 ";
 
-        int rowCount = esql.executeQuery(query, season);
+        int rowCount = esql.executeQueryString(query, season);
         System.out.println("Total row(s): " + rowCount + "\n");
 
         } catch(Exception e) {
@@ -78,7 +78,7 @@ public class Queries {
                                       "WHERE pgs2.game_id = g2.game_id AND g2.season_id = ? ) " +
             "ORDER BY avg_points DESC NULLS LAST ";
 
-        int rowCount = esql.executeQuery(query, season, season);
+        int rowCount = esql.executeQueryString(query, season, season);
         System.out.println("Total row(s): " + rowCount + "\n");
 
         } catch(Exception e) {
@@ -121,7 +121,7 @@ public class Queries {
                    " AND EXTRACT(YEAR FROM g2.game_date) = CAST(? AS INTEGER) AND g2.winner_team_id IS NOT NULL " +
                     "AND g2.home_team_id = t.team_id AND g2.home_team_id != g2.winner_team_id ) ";
 
-        int rowCount = esql.executeQuery(query, season, month, year, season, month, year);
+        int rowCount = esql.executeQueryString(query, season, month, year, season, month, year);
         System.out.println("Total row(s): " + rowCount + "\n");
 
         } catch(Exception e) {
@@ -146,7 +146,7 @@ public class Queries {
             "FROM team t, teamseason ts WHERE (wins + losses) != 0 AND ts.season_id = ? " +
            " AND t.team_id = ts.team_id ORDER BY ranking LIMIT 10";
 
-        int rowCount = esql.executeQuery(query, season);
+        int rowCount = esql.executeQueryString(query, season);
         System.out.println("Total row(s): " + rowCount + "\n");
 
         } catch(Exception e) {
@@ -169,7 +169,7 @@ public class Queries {
                 "FROM player p, shotmetrics sm WHERE LOWER(p.name) = LOWER(?) " +
                " AND p.player_id = sm.player_id ORDER BY sm.season_id DESC LIMIT 10 ";
 
-        int rowCount = esql.executeQuery(query, name);
+        int rowCount = esql.executeQueryString(query, name);
         System.out.println("Total row(s): " + rowCount + "\n");
 
         } catch(Exception e) {

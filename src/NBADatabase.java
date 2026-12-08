@@ -125,7 +125,7 @@ public class NBADatabase{
     return rowCount;
   }
 
-  public int executeQuery(String query, String... params) throws SQLException {
+  public int executeQueryString(String query, String... params) throws SQLException {
       PreparedStatement stmt = this._connection.prepareStatement(query);
             for (int i=0; i<params.length; ++i)
                 stmt.setString(i + 1, params[i]);
