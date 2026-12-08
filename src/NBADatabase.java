@@ -262,9 +262,9 @@ public class NBADatabase{
         switch (readChoice()){
           case 0: InsertMenu(esql); break;
           case 1: SearchMenu(esql); break;
-          case 2: System.out.println("Coming soon\n"); break;   // later: UpdateMenu(esql);
+          case 2: UpdateMenu(esql); break;   
           case 3: DeleteMenu(esql); break;
-          case 4: QueryMenu(esql); break;                       // later: QueryMenu(esql);
+          case 4: QueryMenu(esql); break;                       
           case 9: keepon = false; break;
           default : System.out.println("Unrecognized choice!"); break;
         }
@@ -425,5 +425,26 @@ public class NBADatabase{
         default: System.out.println("Unrecognized choice!"); break;
       }
     }
+  }
+
+  public static void UpdateMenu(NBADatabase esql){
+    boolean keepon = true;
+    while(keepon) {
+      System.out.println("\nUPDATE MENU");
+      System.out.println("-----------");
+      System.out.println("1. Move a player to another team");
+      System.out.println("2. Set a game's winner");
+      System.out.println("3. Update a head coach's record");
+      System.out.println("4. Return to main menu");
+
+      switch (readChoice()){
+        case 1: Updates.MovePlayer(esql); break;
+        case 2: Updates.SetGameWinner(esql); break;
+        case 3: Updates.UpdateCoachRecord(esql); break;
+        case 4: keepon = false; break;
+        default : System.out.println("Unrecognized choice!"); break;
+      }
+    }
+    System.out.println();
   }
 }
