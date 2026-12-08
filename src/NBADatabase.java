@@ -196,6 +196,20 @@ public class NBADatabase{
     return rowCount;
   }
 
+  /**
+  * Runs a query whose first column of the first row is a number
+  * (e.g. SELECT COUNT(*) ...) and returns it, without printing anything.
+  */
+  public int executeCount(String query, String... params) throws SQLException {
+    PreparedStatement stmt = this._connection.prepareStatement(query);
+    for (int i = 0; i < params.length; ++i)
+      stmt.setString(i + 1, params[i]);
+    ResultSet rs = stmt.executeQuery();
+    int count = rs.next() ? rs.getInt(1) : 0;
+    stmt.close();
+    return count;
+  }
+
    /**
   * Method to close the physical connection if it is open.
   */
@@ -249,7 +263,7 @@ public class NBADatabase{
           case 0: InsertMenu(esql); break;
           case 1: SearchMenu(esql); break;
           case 2: System.out.println("Coming soon\n"); break;   // later: UpdateMenu(esql);
-          case 3: System.out.println("Coming soon\n"); break;   // later: DeleteMenu(esql);
+          case 3: DeleteMenu(esql); break;
           case 4: QueryMenu(esql); break;                       // later: QueryMenu(esql);
           case 9: keepon = false; break;
           default : System.out.println("Unrecognized choice!"); break;
@@ -357,6 +371,29 @@ public class NBADatabase{
         case 5: Search.SearchHeadCoach(esql); break;
         case 6: Search.FilterPlayers(esql); break;
         case 7: keepon = false; break;
+        default : System.out.println("Unrecognized choice!"); break;
+      }
+    }
+    System.out.println();
+  }
+
+  public static void DeleteMenu(NBADatabase esql){
+    boolean keepon = true;
+    while(keepon) {
+      System.out.println("\nDELETE MENU");
+      System.out.println("-----------");
+      System.out.println("1. Delete a team");
+      System.out.println("2. Delete a player");
+      System.out.println("3. Delete a head coach");
+      System.out.println("4. Delete a game");
+      System.out.println("5. Return to main menu");
+
+      switch (readChoice()){
+        case 1: Delete.DeleteTeam(esql); break;
+        case 2: Delete.DeletePlayer(esql); break;
+        case 3: Delete.DeleteHeadCoach(esql); break;
+        case 4: Delete.DeleteGame(esql); break;
+        case 5: keepon = false; break;
         default : System.out.println("Unrecognized choice!"); break;
       }
     }
