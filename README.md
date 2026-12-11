@@ -7,7 +7,7 @@
 
 ## Optional refresh live data
 
-10 seasons worth of data is already included in `nba_data/`, run the following script to download the latest games.
+10 seasons worth of data is already included in `nba_data/`, run the following script to download the latest games. Needs to be run locally, cs166 server only has Python 3.6, which is too old for nba_api.
 
 ```
 python -m pip install nba_api
