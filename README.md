@@ -5,13 +5,24 @@
 - Java 8
 - PostgreSQL 16 
 
-## 1. Start DB
+## Optional refresh live data
+
+10 seasons worth of data is already included in `nba_data/`, run the following script to download the latest games.
+
+```
+python -m pip install nba_api
+python etl/fetch_nba_data.py
+```
+
+## Starting Application
+
+### 1. Start DB
 
 ```
 cs166_db_start
 ```
 
-## 2. Create and load the database
+### 2. Create and load the database
 
 ```
 createdb -h localhost -p $PGPORT $USER"_nba_db"
@@ -19,14 +30,14 @@ psql -h localhost -p $PGPORT $USER"_nba_db" -f sql/create_tables.sql
 psql -h localhost -p $PGPORT $USER"_nba_db" -f sql/load_data.sql
 ```
 
-## 3. Compile and run
+### 3. Compile and run
 
 ```
 chmod +x compile.sh
 ./compile.sh
 ```
 
-## 4. Stop DB
+### 4. Stop DB when done
 ```
 cs166_db_stop
 ```
